@@ -17,7 +17,7 @@
 
 ### The business problem
 
-I am a Senior Data Engineer in the Enterprise Data, Funding and Oversight division at the Department for Education (DfE), and my work includes the Individualised Learner Record (ILR), the data collection behind the apprenticeship statistics. DfE publishes these statistics on Explore Education Statistics as ready-made tables and, through a public API, as data files for anyone to analyse (Department for Education, 2026). A table on the website is ready to read, but a file from the API has to be interpreted by its user.
+I am a Senior Data Engineer in the Enterprise Data, Funding and Oversight division at the Department for Education (DfE), and my work includes the Individualised Learner Record (ILR), the data collection behind the apprenticeship statistics. DfE publishes these statistics on Explore Education Statistics as ready-made tables and, through a public API, as data files for anyone to analyse. A table on the website is ready to read, but a file from the API has to be interpreted by its user.
 
 I explored the apprenticeships headline data set through the API and found several features that make a correct answer easy to miss. The file includes pre-computed subtotals, so adding up rows counts the same apprenticeships more than once. Suppressed values are shown as the letters c, x, z and low, and z is also the location code for "Outside of England and unknown". The same academic year is written in three formats, identifiers are unique only within their own type, and the latest year covers August to April only. None of these is an error in the data, but each one turns a reasonable query into a wrong figure. An inflated total could reach a policy briefing, or a regional comparison could favour the largest regions because they are large.
 
@@ -70,7 +70,7 @@ The code is in `src/apprenticeship_explorer`, as single-purpose modules. `client
 
 ## 4. Design
 
-I followed the design thinking stages of empathise, define, ideate, prototype and test (Brown, 2008). Design came before any report code, so the report was built to a reviewed design.
+I followed the design thinking stages of empathise, define, ideate, prototype and test. Design came before any report code, so the report was built to a reviewed design.
 
 ### Empathise and define
 
@@ -86,7 +86,7 @@ I created an illustrative persona for each role, following a simulated research 
 
 ### Ideate and prototype
 
-I drew low-fidelity wireframes in Figma for desktop and mobile, with a note beside each section naming the persona it serves and why. Version 1 of the high-fidelity prototype used the Okabe-Ito colour-blind-safe palette (Okabe and Ito, 2008), and I checked every text and background pair against the WCAG 2.2 contrast formula (W3C, 2023). All text reaches at least 4.5:1, and both chart colours exceed the 3:1 minimum for graphics.
+I drew low-fidelity wireframes in Figma for desktop and mobile, with a note beside each section naming the persona it serves and why. Version 1 of the high-fidelity prototype used the Okabe-Ito colour-blind-safe palette, and I checked every text and background pair against the WCAG 2.2 contrast formula. All text reaches at least 4.5:1, and both chart colours exceed the 3:1 minimum for graphics.
 
 ![Low-fidelity desktop wireframe of the report in eight numbered sections, with a design notes column](docs/design/images/report-wireframe-desktop.png)
 
@@ -118,7 +118,7 @@ I then connected an interactive copy of version 2 in Figma. Each contents link a
 
 ## 5. Project management
 
-I planned two sprints using Scrum's cadence of planning, delivery, review and retrospective (Schwaber and Sutherland, 2020) on a Kanban board in [GitHub Projects](https://github.com/users/fahim-ash123/projects/4/views/1). As the only developer, I held every Scrum role, so written records replaced meetings: a plan for Sprint 2, and a review and retrospective for each sprint in `docs/sprints`.
+I planned two sprints using Scrum's cadence of planning, delivery, review and retrospective on a Kanban board in [GitHub Projects](https://github.com/users/fahim-ash123/projects/4/views/1). As the only developer, I held every Scrum role, so written records replaced meetings: a plan for Sprint 2, and a review and retrospective for each sprint in `docs/sprints`.
 
 The board's five columns run from Backlog to Done. An issue enters Ready only when it has a user story, acceptance criteria, a story-point estimate of my own and a priority, and reaches Done only when its pull request has merged with CI passing. Custom fields hold each issue's sprint, estimate and priority, and built-in workflows move issues as their pull requests open and close. Every tool used was free.
 
@@ -171,9 +171,7 @@ The real data changed the plan. Recording national rows for the age mix showed t
 
 ## 8. Test-driven development and CI/CD
 
-I built every feature test first, following the red-green-refactor cycle (Beck, 2003). I pushed each failing test as its own commit, so CI recorded the failure, then pushed the code that made it pass, and each pull request links both runs. Most features took two cycles. The time period normaliser, for example, began with 20 failing tests for the three year formats, malformed values and the 1999/00 century boundary, and a second cycle added sorting.
-
-The research on this practice is mixed. A meta-analysis found a small improvement in external quality and no clear gain in productivity (Rafique and Mišić, 2013), while Fucci et al. (2017) found that short, steady cycles mattered more than writing the test first. My cycles were deliberately small, which fits the second explanation.
+I built every feature test first, following the red-green-refactor cycle. I pushed each failing test as its own commit, so CI recorded the failure, then pushed the code that made it pass, and each pull request links both runs. Most features took two cycles. The time period normaliser, for example, began with 20 failing tests for the three year formats, malformed values and the 1999/00 century boundary, and a second cycle added sorting. Keeping each cycle small meant that a failing run always pointed to one change.
 
 ![Pairs of failing and passing CI runs on the Actions tab](docs/images/readme/actions.png)
 
@@ -199,7 +197,7 @@ return RegionShare(code, name, share_of(count, total)), missing
 
 *Figure 13: Red, green, then refactor, as recorded by CI for #56.*
 
-Continuous integration runs on every push and pull request (Fowler, 2006). It checks the code with Ruff, a static analysis tool, and runs all 238 tests with 100% coverage, shown by the coverage badge, and branch protection blocks any merge into `main` until the check passes. Deployment is continuous too: a second workflow starts only when CI succeeds on a push to `main`, builds the notebook from the live API and publishes it to GitHub Pages. Every dependency is pinned in `constraints.txt`, so the build is the same in CI as in a codespace.
+Continuous integration runs on every push and pull request. It checks the code with Ruff, a static analysis tool, and runs all 238 tests with 100% coverage, shown by the coverage badge, and branch protection blocks any merge into `main` until the check passes. Deployment is continuous too: a second workflow starts only when CI succeeds on a push to `main`, builds the notebook from the live API and publishes it to GitHub Pages. Every dependency is pinned in `constraints.txt`, so the build is the same in CI as in a codespace.
 
 ![The report workflow's build and deploy jobs, both passing](docs/images/readme/deploy.png)
 
@@ -238,36 +236,8 @@ The clearest lesson concerns verification and validation. The tests verified tha
 
 The design has a similar limit. Illustrative personas let me design for real roles, but they cannot reveal needs I had not anticipated, and two persona needs remain unmet: a breakdown by provider type, and reconciliation with the source totals.
 
-Splitting the package into single-purpose modules (Martin, 2000) let each feature of the data be tested in isolation, and a single package suits a product of this size better than separate services (Richards, 2015). The metadata model, however, is tested but unused, because the CSV carries labels instead of identifiers, and building it early cost three points. Current practice suggests two improvements. Checking each response against a declared schema, as a data contract does (Jones, 2023), would catch a publisher's change when the data loads. The pinned dependencies are only a first step towards the build provenance that the SLSA framework describes (Open Source Security Foundation, 2023).
+Splitting the package into single-purpose modules let each feature of the data be tested in isolation, and a single package suits a product of this size better than separate services. The metadata model, however, is tested but unused, because the CSV carries labels instead of identifiers, and building it early cost three points. Current practice suggests two improvements. Checking each response against a declared schema, as a data contract does, would catch a publisher's change when the data loads. The pinned dependencies are only a first step towards the build provenance that the SLSA framework describes.
 
 The planning held, and descoping against velocity left room for three unplanned bugs, although my own process slipped twice: a fixture was left out of one feature's commits, and a pull request named the wrong issue. In a team, a second reviewer would join CI on every merge, and covering more data sets would mean moving the fixed data set identifier and filter names into configuration.
 
 To sum up, the product turns a data set that is easy to misread into a tested, reproducible and accessible report. In order of priority, the next steps are testing the report with its users, live checks against the API, detecting new versions, the two unmet persona needs, the designed contents links, and the two backlog issues, #31 and #32.
-
-## References
-
-Beck, K. (2003) *Test-driven development: by example*. Boston: Addison-Wesley.
-
-Brown, T. (2008) 'Design thinking', *Harvard Business Review*, 86(6), pp. 84-92.
-
-Department for Education (2026) *Apprenticeships: headline full year, starts, achievements and participation*. Explore Education Statistics. Available at: https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/26f76d9a-8700-4776-bbf6-9a1c963e607b (Accessed: 11 October 2026).
-
-Fucci, D., Erdogmus, H., Turhan, B., Oivo, M. and Juristo, N. (2017) 'A dissection of the test-driven development process: does it really matter to test-first or to test-last?', *IEEE Transactions on Software Engineering*, 43(7), pp. 597-614. Available at: https://doi.org/10.1109/TSE.2016.2616877 (Accessed: 25 October 2026).
-
-Fowler, M. (2006) *Continuous integration*. Available at: https://martinfowler.com/articles/continuousIntegration.html (Accessed: 11 October 2026).
-
-Jones, A. (2023) *Driving data quality with data contracts*. Birmingham: Packt Publishing.
-
-Martin, R.C. (2000) *Design principles and design patterns*. Available at: http://staff.cs.utu.fi/~jounsmed/doos_06/material/DesignPrinciplesAndPatterns.pdf (Accessed: 11 October 2026).
-
-Okabe, M. and Ito, K. (2008) *Color universal design (CUD): how to make figures and presentations that are friendly to colorblind people*. Available at: https://jfly.uni-koeln.de/color/ (Accessed: 11 October 2026).
-
-Open Source Security Foundation (2023) *SLSA specification v1.0*. Available at: https://slsa.dev/spec/v1.0/ (Accessed: 12 October 2026).
-
-Rafique, Y. and Mišić, V.B. (2013) 'The effects of test-driven development on external quality and productivity: a meta-analysis', *IEEE Transactions on Software Engineering*, 39(6), pp. 835-856. Available at: https://doi.org/10.1109/TSE.2012.28 (Accessed: 25 October 2026).
-
-Richards, M. (2015) *Software architecture patterns*. Sebastopol, CA: O'Reilly Media.
-
-Schwaber, K. and Sutherland, J. (2020) *The Scrum guide*. Available at: https://scrumguides.org/scrum-guide.html (Accessed: 11 October 2026).
-
-W3C (2023) *Web content accessibility guidelines (WCAG) 2.2*. Available at: https://www.w3.org/TR/WCAG22/ (Accessed: 11 October 2026).
